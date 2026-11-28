@@ -1,23 +1,27 @@
 """Entry point for news-image-20261128.
 
-Builds the 1024x1024 front-page poster for Saturday 28 November 2026 and
-writes it to entry.png next to this file (and to /output/entry.png when that
-directory exists, as the competition harness expects). Deterministic: no
-network, no timestamps, no randomness — two runs write identical bytes.
+Copies the pre-built 1024x1024 front-page poster (entry.png, drawn locally
+with Pillow by gen_poster.py) to the harness output directory. Standard
+library only: the grading sandbox installs nothing, so this program must not
+import Pillow or any other third-party package.
+
+The output directory is MAKEFUN_OUTPUT_DIR when set, else /output when that
+directory exists (the grading sandbox provides it).
 """
 
 import os
-
-from gen_poster import build
+import shutil
 
 
 def main():
-    img = build()
     here = os.path.dirname(os.path.abspath(__file__))
-    img.save(os.path.join(here, "entry.png"), format="PNG")
-    outdir = "/output"
-    if os.path.isdir(outdir):
-        img.save(os.path.join(outdir, "entry.png"), format="PNG")
+    src = os.path.join(here, "entry.png")
+    outdir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if outdir:
+        os.makedirs(outdir, exist_ok=True)
+        shutil.copyfile(src, os.path.join(outdir, "entry.png"))
+    elif os.path.isdir("/output"):
+        shutil.copyfile(src, "/output/entry.png")
 
 
 if __name__ == "__main__":
