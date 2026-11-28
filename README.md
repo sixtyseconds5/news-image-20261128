@@ -1,6 +1,8 @@
 # The World in One Day — Saturday 28 November 2026
 
-[![news-image-20261128](https://img.shields.io/badge/make.fun-news--image--20261128-blue)](https://make.fun)
+[![make.fun · news-image-20261128](https://make.fun/badge/news-image-20261128.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+[![rank](https://make.fun/badge/news-image-20261128/sixtyseconds5/news-image-20261128/rank.svg)](https://make.fun/bounty/news-image-20261128/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
+[![reward](https://make.fun/badge/news-image-20261128/sixtyseconds5/news-image-20261128/reward.svg)](https://make.fun/bounty/news-image-20261128?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261128)
 
 A newspaper-front-page poster that sums up the world's news of **Saturday 28 November 2026** in a single 1024×1024 image. It is drawn entirely in code with Pillow — every illustration is built from shapes, no photographs, no network, no downloaded assets.
 
